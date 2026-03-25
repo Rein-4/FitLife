@@ -1,0 +1,46 @@
+<!-- content.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="Stylesheet.css">
+ <style>
+        body {
+            background-color: #333;
+        }
+    </style>
+
+
+</head>
+<body>
+
+    &nbsp;
+    
+    <a href="page1.html" onclick="changeContent('page1.html'); return false;" style="font-size: 20px;" >Workouts</a>&nbsp;
+    <a href="page2.html" onclick="changeContent('page2.html'); return false;" style="font-size: 20px;" >Nutrition</a>&nbsp;
+    <a href="page3.html" onclick="changeContent('page3.html'); return false;" style="font-size: 20px;" >Progress</a>&nbsp;
+    <a href="page4.html" onclick="changeContent('page4.html'); return false;" style="font-size: 20px;" >Community</a>&nbsp;
+    
+     <br>
+              &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+<a href="contact.html" onclick="changeContent('contact.html'); return false;" style="display: inline;">Contacts</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="aboutUs.html" onclick="changeContent('aboutUs.html'); return false;" style="font-size: 20px;" >About Us </a>
+
+    <script>
+        function changeContent(page) {
+            // If we're in an iframe, try to communicate with parent
+            if (window.parent !== window) {
+                try {
+                    window.parent.document.getElementsByName('main')[0].src = page;
+                } catch(e) {
+                    // Fallback: open in new window if iframe communication fails
+                    window.open(page, '_blank');
+                }
+            } else {
+                // If not in iframe, open in new window
+                window.open(page, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="Stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="workout-styles.css">
+    <title>Workout 1 - Stamina</title>
+</head>
+
+<body class="workout1">
+    <!-- Greenish Card Background -->
+    <div class="card-background">
+        <div class="bg-card bg-card-1"></div>
+        <div class="bg-card bg-card-2"></div>
+        <div class="bg-card bg-card-3"></div>
+        <div class="bg-card bg-card-4"></div>
+        <div class="bg-card bg-card-5"></div>
+        <div class="bg-card bg-card-6"></div>
+        <div class="bg-card bg-card-7"></div>
+        
+        <div class="particle" style="width: 5px; height: 5px; left: 10%; animation-duration: 12s;"></div>
+        <div class="particle" style="width: 8px; height: 8px; left: 25%; animation-duration: 18s;"></div>
+        <div class="particle" style="width: 3px; height: 3px; left: 45%; animation-duration: 15s;"></div>
+        <div class="particle" style="width: 6px; height: 6px; left: 65%; animation-duration: 20s;"></div>
+        <div class="particle" style="width: 4px; height: 4px; left: 80%; animation-duration: 14s;"></div>
+        <div class="particle" style="width: 7px; height: 7px; left: 90%; animation-duration: 22s;"></div>
+        
+        <div class="leaf" style="left: 5%; animation-duration: 20s; animation-delay: 0s;">🍃</div>
+        <div class="leaf" style="left: 15%; animation-duration: 25s; animation-delay: -5s;">🌿</div>
+        <div class="leaf" style="left: 35%; animation-duration: 18s; animation-delay: -2s;">🍂</div>
+        <div class="leaf" style="left: 55%; animation-duration: 22s; animation-delay: -8s;">🌱</div>
+        <div class="leaf" style="left: 75%; animation-duration: 28s; animation-delay: -3s;">🍃</div>
+        <div class="leaf" style="left: 85%; animation-duration: 24s; animation-delay: -6s;">🌿</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>Workout 1: Stamina 🏃‍♂️🌿</h1>
+        <h2>To gain stamina you need to perform aerobic exercises that increase your heart rate and improve your cardiovascular endurance.</h2>
+        
+        <p>This is a simple stamina workout.</p>
+        <p>It consists of 3 exercises:</p>
+        
+        <div class="exercise-list">
+            <ol>
+                <li><strong>Jumping Jacks</strong> - 3 sets of 30 seconds</li>
+                <li><strong>High Knees</strong> - 3 sets of 30 seconds</li>
+                <li><strong>Mountain Climbers</strong> - 3 sets of 30 seconds</li>
+            </ol>
+        </div>
+        
+        <p class="rest-text">Rest for 30 seconds between sets.</p>
+        <p class="warning-text">⚠️ Remember to warm up before starting and cool down after finishing the workout!</p>
+
+        <div class="button-group">
+            <button class="back-button" onclick="goBack()">← Go Back to Workouts</button>
+            <button onclick="selectWorkout(1)">Select this Workout ✓</button>
+        </div>
+    </div>
+
+    <script src="workout-script.js"></script>
+</body>
+</html>
