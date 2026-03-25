@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="Stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="page1.css">
+    <title>Workout Selection</title>
+</head>
+<body>
+    <!-- Greenish Card Background -->
+    <div class="card-background">
+        <div class="bg-card bg-card-1"></div>
+        <div class="bg-card bg-card-2"></div>
+        <div class="bg-card bg-card-3"></div>
+        <div class="bg-card bg-card-4"></div>
+        <div class="bg-card bg-card-5"></div>
+        <div class="bg-card bg-card-6"></div>
+        <div class="bg-card bg-card-7"></div>
+        
+        <!-- Floating particles -->
+        <div class="particle" style="width: 5px; height: 5px; left: 10%; animation-duration: 12s;"></div>
+        <div class="particle" style="width: 8px; height: 8px; left: 25%; animation-duration: 18s;"></div>
+        <div class="particle" style="width: 3px; height: 3px; left: 45%; animation-duration: 15s;"></div>
+        <div class="particle" style="width: 6px; height: 6px; left: 65%; animation-duration: 20s;"></div>
+        <div class="particle" style="width: 4px; height: 4px; left: 80%; animation-duration: 14s;"></div>
+        <div class="particle" style="width: 7px; height: 7px; left: 90%; animation-duration: 22s;"></div>
+        
+        <!-- Leaf decorations -->
+        <div class="leaf" style="left: 5%; animation-duration: 20s; animation-delay: 0s;">🍃</div>
+        <div class="leaf" style="left: 15%; animation-duration: 25s; animation-delay: -5s;">🌿</div>
+        <div class="leaf" style="left: 35%; animation-duration: 18s; animation-delay: -2s;">🍂</div>
+        <div class="leaf" style="left: 55%; animation-duration: 22s; animation-delay: -8s;">🌱</div>
+        <div class="leaf" style="left: 75%; animation-duration: 28s; animation-delay: -3s;">🍃</div>
+        <div class="leaf" style="left: 85%; animation-duration: 24s; animation-delay: -6s;">🌿</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>Workouts 💪🌿</h1>
+
+        <div class="button-container">
+            <div class="workout-item">
+                <div class="workout-title">Workout 1</div>
+                <button class="workout-button" onclick="setValue()" id="workout1">
+                    Stamina
+                </button>
+            </div>
+
+            <div class="workout-item">
+                <div class="workout-title">Workout 2</div>
+                <button class="workout-button" onclick="setValue2()" id="workout2">
+                    Strength
+                </button>
+            </div>
+
+            <div class="workout-item">
+                <div class="workout-title">Workout 3</div>
+                <button class="workout-button" onclick="setValue3()" id="workout3">
+                    Endurance
+                </button>
+            </div>
+
+            <div class="workout-item">
+                <div class="workout-title">Workout 4</div>
+                <button class="workout-button" onclick="setValue4()" id="workout4">
+                    Flexibility 🧘
+                </button>
+            </div>
+
+            <div class="workout-item">
+                <div class="workout-title">Workout 5</div>
+                <button class="workout-button" onclick="setValue5()" id="workout5">
+                    HIIT 🔥
+                </button>
+            </div>
+
+            <div class="workout-item">
+                <div class="workout-title">Workout 6</div>
+                <button class="workout-button" onclick="setValue6()" id="workout6">
+                    Yoga 🧘‍♀️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="page1.js"></script>
+</body>
+</html>

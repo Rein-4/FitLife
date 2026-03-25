@@ -1,0 +1,696 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Greenish Card Background */
+.card-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: linear-gradient(135deg, #1a472a 0%, #2e7d32 50%, #4caf50 100%);
+    overflow: hidden;
+}
+
+/* Animated Cards in Background */
+.bg-card {
+    position: absolute;
+    background: rgba(76, 175, 80, 0.15);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    animation: floatCard 20s infinite ease-in-out;
+    pointer-events: none;
+}
+
+.bg-card-1 {
+    width: 200px;
+    height: 280px;
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.bg-card-2 {
+    width: 300px;
+    height: 400px;
+    top: 60%;
+    right: 8%;
+    animation-delay: -3s;
+}
+
+.bg-card-3 {
+    width: 180px;
+    height: 240px;
+    bottom: 15%;
+    left: 15%;
+    animation-delay: -7s;
+}
+
+.bg-card-4 {
+    width: 250px;
+    height: 320px;
+    top: 40%;
+    left: 70%;
+    animation-delay: -5s;
+}
+
+.bg-card-5 {
+    width: 150px;
+    height: 200px;
+    top: 75%;
+    right: 25%;
+    animation-delay: -2s;
+}
+
+.bg-card-6 {
+    width: 220px;
+    height: 280px;
+    top: 15%;
+    right: 20%;
+    animation-delay: -9s;
+}
+
+.bg-card-7 {
+    width: 280px;
+    height: 360px;
+    bottom: 10%;
+    left: 60%;
+    animation-delay: -4s;
+}
+
+.bg-card::before {
+    content: "🥗";
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    opacity: 0.5;
+}
+
+.bg-card::after {
+    content: "NUTRITION";
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(200, 255, 200, 0.6);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.bg-card-2::before {
+    content: "🍎";
+    font-size: 50px;
+}
+
+.bg-card-3::before {
+    content: "🥑";
+    font-size: 35px;
+}
+
+.bg-card-4::before {
+    content: "🌿";
+    font-size: 45px;
+}
+
+.bg-card-5::before {
+    content: "💪";
+    font-size: 30px;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+}
+
+.bg-card-2 {
+    animation: floatCardReverse 18s infinite ease-in-out;
+}
+
+.bg-card-4 {
+    animation: floatCardSlow 25s infinite ease-in-out;
+}
+
+@keyframes floatCardReverse {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(30px) rotate(-5deg);
+    }
+}
+
+@keyframes floatCardSlow {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) rotate(3deg) scale(1.05);
+    }
+}
+
+.particle {
+    position: absolute;
+    background: rgba(76, 175, 80, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatParticle 15s infinite linear;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.leaf {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.1;
+    pointer-events: none;
+    animation: floatLeaf 25s infinite linear;
+}
+
+@keyframes floatLeaf {
+    0% {
+        transform: translateX(-10%) translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.2;
+    }
+    80% {
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateX(110%) translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main Content Styling */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+    color: #2e7d32;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.card p, .card li {
+    color: #2c3e50;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Selected Plans Section */
+.selected-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #4caf50;
+    padding-bottom: 15px;
+}
+
+.selected-header span {
+    font-size: 2rem;
+}
+
+.selected-header h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #2e7d32;
+}
+
+.empty-plans {
+    text-align: center;
+    padding: 40px;
+    color: #7f8c8d;
+    font-size: 1rem;
+    background: #f9f9f9;
+    border-radius: 12px;
+}
+
+.empty-plans p:first-child {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #27ae60;
+}
+
+/* Full Meal Plan Card in Selected Section */
+.selected-meal-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid #4caf50;
+    transition: all 0.3s ease;
+}
+
+.selected-meal-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.selected-meal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e8f5e9;
+}
+
+.selected-meal-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.selected-meal-title h3 {
+    font-size: 1.5rem;
+    color: #27ae60;
+    margin: 0;
+}
+
+.selected-meal-badge {
+    background: #27ae60;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.remove-full-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.remove-full-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+.selected-meal-desc {
+    color: #5a6e7c;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.meal-time-card {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 12px;
+    border-left: 3px solid #27ae60;
+}
+
+.meal-time {
+    font-weight: bold;
+    color: #27ae60;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+.meal-food {
+    color: #2c3e50;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.effects-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e8f5e9;
+    border-radius: 12px;
+}
+
+.effects-section h4 {
+    color: #27ae60;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.effects-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+}
+
+.effects-list li {
+    background: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #2e7d32;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.grid h3 {
+    color: #27ae60;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.grid p {
+    color: #5a6e7c;
+    font-size: 0.9rem;
+}
+
+.highlight {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* Meal Plan Cards */
+.meal-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.meal-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.meal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.meal-card h3 {
+    color: #27ae60;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.meal-badge {
+    display: inline-block;
+    background: #27ae60;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.meal-description {
+    color: #5a6e7c;
+    font-size: 0.85rem;
+    margin: 10px 0;
+    line-height: 1.4;
+}
+
+.add-btn {
+    background: linear-gradient(135deg, #27ae60, #219150);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39,174,96,0.3);
+}
+
+.add-btn.added {
+    background: #95a5a6;
+    cursor: default;
+}
+
+.add-btn.added:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Hover Tooltip */
+.meal-details-hover {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    width: 100%;
+}
+
+.hover-content {
+    visibility: hidden;
+    position: absolute;
+    z-index: 100;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 280px;
+    margin-bottom: 10px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.hover-content::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #2c3e50 transparent transparent transparent;
+}
+
+.meal-card:hover .hover-content {
+    visibility: visible;
+    opacity: 1;
+}
+
+.hover-content h4 {
+    margin: 0 0 10px 0;
+    color: #27ae60;
+    font-size: 0.9rem;
+}
+
+.hover-content p {
+    margin: 5px 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #ecf0f1;
+}
+
+.hover-content ul {
+    margin: 5px 0;
+    padding-left: 20px;
+}
+
+.hover-content li {
+    font-size: 0.7rem;
+    margin: 3px 0;
+    color: #ecf0f1;
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #27ae60;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideInRight 0.3s ease;
+    display: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.notification.error {
+    background: #e74c3c;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Lists */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    padding: 8px 0;
+    padding-left: 28px;
+    position: relative;
+}
+
+ul li:before {
+    content: "✓";
+    color: #27ae60;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .card h2 {
+        font-size: 1.3rem;
+    }
+
+    .selected-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .meal-plans-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hover-content {
+        width: 240px;
+        left: 0;
+        transform: translateX(0);
+    }
+    
+    .hover-content::after {
+        left: 20px;
+    }
+
+    .meals-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .selected-meal-title h3 {
+        font-size: 1.2rem;
+    }
+}

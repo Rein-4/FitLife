@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="Stylesheet.css">
+    <title>Progress - Workout Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .card-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #1a472a 0%, #2e7d32 50%, #4caf50 100%);
+            overflow: hidden;
+        }
+
+        .bg-card {
+            position: absolute;
+            background: rgba(76, 175, 80, 0.15);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            animation: floatCard 20s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .bg-card-1 { width: 200px; height: 280px; top: 10%; left: 5%; animation-delay: 0s; }
+        .bg-card-2 { width: 300px; height: 400px; top: 60%; right: 8%; animation-delay: -3s; }
+        .bg-card-3 { width: 180px; height: 240px; bottom: 15%; left: 15%; animation-delay: -7s; }
+        .bg-card-4 { width: 250px; height: 320px; top: 40%; left: 70%; animation-delay: -5s; }
+        .bg-card-5 { width: 150px; height: 200px; top: 75%; right: 25%; animation-delay: -2s; }
+        .bg-card-6 { width: 220px; height: 280px; top: 15%; right: 20%; animation-delay: -9s; }
+        .bg-card-7 { width: 280px; height: 360px; bottom: 10%; left: 60%; animation-delay: -4s; }
+
+        .bg-card::before { content: "📊"; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-size: 40px; opacity: 0.5; }
+        .bg-card::after { content: "PROGRESS"; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: rgba(200, 255, 200, 0.6); font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+        .bg-card-2::before { content: "🏆"; font-size: 50px; }
+        .bg-card-3::before { content: "📈"; font-size: 35px; }
+        .bg-card-4::before { content: "🌿"; font-size: 45px; }
+        .bg-card-5::before { content: "⭐"; font-size: 30px; }
+        .bg-card-6::after { content: "GOALS"; }
+        .bg-card-7::after { content: "ACHIEVE"; }
+
+        @keyframes floatCard { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-30px) rotate(5deg); } }
+        .bg-card-2 { animation: floatCardReverse 18s infinite ease-in-out; }
+        .bg-card-4 { animation: floatCardSlow 25s infinite ease-in-out; }
+        @keyframes floatCardReverse { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(30px) rotate(-5deg); } }
+        @keyframes floatCardSlow { 0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); } 50% { transform: translateY(-20px) rotate(3deg) scale(1.05); } }
+
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #1b5e20, #4caf50);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 3rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        h2 {
+            color: #2e7d32;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            animation: fadeInUp 0.6s ease-out;
+            animation-delay: 0.1s;
+            animation-fill-mode: both;
+        }
+
+        #selectedWorkouts {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .workout-card {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border: 2px solid #4caf50;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            width: 280px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .workout-card:nth-child(1) { animation-delay: 0.1s; }
+        .workout-card:nth-child(2) { animation-delay: 0.2s; }
+        .workout-card:nth-child(3) { animation-delay: 0.3s; }
+        .workout-card:nth-child(4) { animation-delay: 0.4s; }
+        .workout-card:nth-child(5) { animation-delay: 0.5s; }
+        .workout-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .workout-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            border-color: #2e7d32;
+        }
+
+        .workout-card h3 {
+            margin: 0 0 15px 0;
+            color: #1b5e20;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .workout-card button {
+            background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .workout-card button:first-of-type {
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+        }
+
+        .workout-card button:last-of-type {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .empty-state p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .empty-state button {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .stats-section {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+            animation-delay: 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .stats-section p {
+            color: #2e7d32;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        #workoutIframeContainer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+        }
+
+        #workoutIframeContainer > div {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            height: 85%;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        #workoutIframeContainer button {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        #workoutIframe {
+            width: 100%;
+            height: calc(100% - 50px);
+            border: 2px solid #4caf50;
+            border-radius: 15px;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(76, 175, 80, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle 15s infinite linear;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: floatLeaf 25s infinite linear;
+        }
+
+        @keyframes floatLeaf {
+            0% { transform: translateX(-10%) translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.2; }
+            80% { opacity: 0.2; }
+            100% { transform: translateX(110%) translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .main-content { padding: 20px; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.2rem; }
+            .workout-card { width: 260px; padding: 20px; }
+            #workoutIframeContainer > div { width: 95%; height: 90%; padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card-background">
+        <div class="bg-card bg-card-1"></div>
+        <div class="bg-card bg-card-2"></div>
+        <div class="bg-card bg-card-3"></div>
+        <div class="bg-card bg-card-4"></div>
+        <div class="bg-card bg-card-5"></div>
+        <div class="bg-card bg-card-6"></div>
+        <div class="bg-card bg-card-7"></div>
+        
+        <div class="particle" style="width: 5px; height: 5px; left: 10%; animation-duration: 12s;"></div>
+        <div class="particle" style="width: 8px; height: 8px; left: 25%; animation-duration: 18s;"></div>
+        <div class="particle" style="width: 3px; height: 3px; left: 45%; animation-duration: 15s;"></div>
+        <div class="particle" style="width: 6px; height: 6px; left: 65%; animation-duration: 20s;"></div>
+        <div class="particle" style="width: 4px; height: 4px; left: 80%; animation-duration: 14s;"></div>
+        <div class="particle" style="width: 7px; height: 7px; left: 90%; animation-duration: 22s;"></div>
+        
+        <div class="leaf" style="left: 5%; animation-duration: 20s; animation-delay: 0s;">🍃</div>
+        <div class="leaf" style="left: 15%; animation-duration: 25s; animation-delay: -5s;">🌿</div>
+        <div class="leaf" style="left: 35%; animation-duration: 18s; animation-delay: -2s;">🍂</div>
+        <div class="leaf" style="left: 55%; animation-duration: 22s; animation-delay: -8s;">🌱</div>
+        <div class="leaf" style="left: 75%; animation-duration: 28s; animation-delay: -3s;">🍃</div>
+        <div class="leaf" style="left: 85%; animation-duration: 24s; animation-delay: -6s;">🌿</div>
+    </div>
+
+    <div class="main-content">
+        <h1>Progress 🔋🌿</h1>
+        <h2>📋 Workouts Chosen:</h2>
+        
+        <div id="selectedWorkouts"></div>
+
+        <div class="stats-section" id="statsSection" style="display: none;">
+            <p>🏆 Keep up the great work! Complete your selected workouts to track your progress.</p>
+        </div>
+    </div>
+
+    <div id="workoutIframeContainer">
+        <div>
+            <button onclick="closeIframe()">✖ Close Workout</button>
+            <iframe id="workoutIframe" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        function displaySelectedWorkouts() {
+            let selected = JSON.parse(localStorage.getItem('selectedWorkouts') || '[]');
+            let container = document.getElementById('selectedWorkouts');
+            let statsSection = document.getElementById('statsSection');
+            
+            container.innerHTML = '';
+            
+            if (selected.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>😊 No workouts selected yet!</p>
+                        <p>Go to the workouts page and choose some exercises to get started.</p>
+                        <button onclick="window.location.href='page1.html'">Browse Workouts →</button>
+                    </div>
+                `;
+                statsSection.style.display = 'none';
+            } else {
+                statsSection.style.display = 'block';
+                selected.forEach(num => {
+                    let workoutName = getWorkoutName(num);
+                    let workoutIcon = getWorkoutIcon(num);
+                    let workoutDiv = document.createElement('div');
+                    workoutDiv.className = 'workout-card';
+                    workoutDiv.innerHTML = `
+                        <h3>${workoutIcon} Workout ${num}: ${workoutName}</h3>
+                        <button onclick="startWorkout(${num})">▶ Start Workout</button>
+                        <button onclick="removeWorkout(${num})">🗑 Remove</button>
+                    `;
+                    container.appendChild(workoutDiv);
+                });
+            }
+        }
+
+        function getWorkoutName(num) {
+            const workouts = {
+                1: "Stamina",
+                2: "Strength",
+                3: "Endurance",
+                4: "Flexibility",
+                5: "HIIT",
+                6: "Yoga"
+            };
+            return workouts[num] || "Unknown";
+        }
+
+        function getWorkoutIcon(num) {
+            const icons = {
+                1: "🏃‍♂️",
+                2: "💪",
+                3: "⚡",
+                4: "🧘",
+                5: "🔥",
+                6: "🧘‍♀️"
+            };
+            return icons[num] || "🏋️‍♂️";
+        }
+
+        function removeWorkout(num) {
+            let selected = JSON.parse(localStorage.getItem('selectedWorkouts') || '[]');
+            selected = selected.filter(w => w != num);
+            localStorage.setItem('selectedWorkouts', JSON.stringify(selected));
+            displaySelectedWorkouts();
+            alert(`Workout ${num} removed from your plan`);
+        }
+
+        function startWorkout(num) {
+            document.getElementById('workoutIframe').src = `start_workout.html?workout=${num}`;
+            document.getElementById('workoutIframeContainer').style.display = 'block';
+        }
+
+        function closeIframe() {
+            document.getElementById('workoutIframeContainer').style.display = 'none';
+            document.getElementById('workoutIframe').src = '';
+        }
+
+        displaySelectedWorkouts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="Stylesheet.css">
+    <title>Start Workout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Greenish Card Background */
+        .card-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #1a472a 0%, #2e7d32 50%, #4caf50 100%);
+            overflow: hidden;
+        }
+
+        /* Animated Cards in Background */
+        .bg-card {
+            position: absolute;
+            background: rgba(76, 175, 80, 0.15);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            animation: floatCard 20s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .bg-card-1 {
+            width: 200px;
+            height: 280px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            background: linear-gradient(135deg, rgba(129, 199, 132, 0.2), rgba(56, 142, 60, 0.2));
+        }
+
+        .bg-card-2 {
+            width: 300px;
+            height: 400px;
+            top: 60%;
+            right: 8%;
+            animation-delay: -3s;
+            background: linear-gradient(135deg, rgba(165, 214, 167, 0.2), rgba(76, 175, 80, 0.2));
+        }
+
+        .bg-card-3 {
+            width: 180px;
+            height: 240px;
+            bottom: 15%;
+            left: 15%;
+            animation-delay: -7s;
+            background: linear-gradient(135deg, rgba(102, 187, 106, 0.2), rgba(46, 125, 50, 0.2));
+        }
+
+        .bg-card-4 {
+            width: 250px;
+            height: 320px;
+            top: 40%;
+            left: 70%;
+            animation-delay: -5s;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(27, 94, 32, 0.2));
+        }
+
+        .bg-card-5 {
+            width: 150px;
+            height: 200px;
+            top: 75%;
+            right: 25%;
+            animation-delay: -2s;
+            background: linear-gradient(135deg, rgba(129, 199, 132, 0.2), rgba(56, 142, 60, 0.2));
+        }
+
+        .bg-card-6 {
+            width: 220px;
+            height: 280px;
+            top: 15%;
+            right: 20%;
+            animation-delay: -9s;
+            background: linear-gradient(135deg, rgba(165, 214, 167, 0.2), rgba(46, 125, 50, 0.2));
+        }
+
+        .bg-card-7 {
+            width: 280px;
+            height: 360px;
+            bottom: 10%;
+            left: 60%;
+            animation-delay: -4s;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(27, 94, 32, 0.2));
+        }
+
+        .bg-card::before {
+            content: "🏋️‍♂️";
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            opacity: 0.5;
+        }
+
+        .bg-card::after {
+            content: "ACTIVE";
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(200, 255, 200, 0.6);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .bg-card-2::before {
+            content: "💪";
+            font-size: 50px;
+        }
+
+        .bg-card-3::before {
+            content: "⏱️";
+            font-size: 35px;
+        }
+
+        .bg-card-4::before {
+            content: "🌿";
+            font-size: 45px;
+        }
+
+        .bg-card-5::before {
+            content: "⚡";
+            font-size: 30px;
+        }
+
+        .bg-card-6::after {
+            content: "TRAIN";
+        }
+
+        .bg-card-7::after {
+            content: "GOAL";
+        }
+
+        @keyframes floatCard {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        .bg-card-2 {
+            animation: floatCardReverse 18s infinite ease-in-out;
+        }
+
+        .bg-card-4 {
+            animation: floatCardSlow 25s infinite ease-in-out;
+        }
+
+        @keyframes floatCardReverse {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(30px) rotate(-5deg);
+            }
+        }
+
+        @keyframes floatCardSlow {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) rotate(3deg) scale(1.05);
+            }
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #1b5e20, #4caf50);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* Workout Content */
+        #workoutContent {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 800px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        #workoutContent h2 {
+            color: #2e7d32;
+            border-bottom: 2px solid #4caf50;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        #workoutContent h3 {
+            color: #1b5e20;
+            margin: 15px 0;
+        }
+
+        #workoutContent ol {
+            margin-left: 20px;
+            margin: 15px 0;
+        }
+
+        #workoutContent li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        #workoutContent p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Start Button */
+        .start-btn-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        #startBtn {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #startBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+        }
+
+        /* Progress Container */
+        #progressContainer {
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        .progress-label {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 25px;
+            background-color: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #2e7d32, #4caf50);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+        }
+
+        /* Workout Area */
+        #workoutArea {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        #sidebar {
+            flex: 0 0 250px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #4caf50;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #sidebar h3 {
+            color: #2e7d32;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        #exerciseList {
+            list-style: none;
+            padding: 0;
+        }
+
+        #exerciseList li {
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .upcoming {
+            background-color: #f5f5f5;
+            color: #999;
+        }
+
+        .current {
+            background: linear-gradient(135deg, #fff9c4, #fff59d);
+            color: #f57c00;
+            font-weight: bold;
+            border-left: 4px solid #ff9800;
+            transform: scale(1.02);
+        }
+
+        .completed {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+            text-decoration: line-through;
+        }
+
+        /* Timer Display */
+        .timer-main {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #4caf50;
+        }
+
+        #currentAction {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 30px;
+        }
+
+        #timer {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff5722;
+            margin: 20px 0;
+        }
+
+        #countdownDisplay {
+            font-size: 6rem;
+            font-weight: bold;
+            color: #ff5722;
+            text-align: center;
+            margin: 40px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .finish-set-btn {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .finish-set-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            background: rgba(76, 175, 80, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle 15s infinite linear;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: floatLeaf 25s infinite linear;
+        }
+
+        @keyframes floatLeaf {
+            0% {
+                transform: translateX(-10%) translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.2;
+            }
+            80% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateX(110%) translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            #workoutArea {
+                flex-direction: column;
+            }
+
+            #sidebar {
+                flex: auto;
+                order: 2;
+            }
+
+            .timer-main {
+                order: 1;
+            }
+
+            #timer {
+                font-size: 2.5rem;
+            }
+
+            #currentAction {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Greenish Card Background -->
+    <div class="card-background">
+        <div class="bg-card bg-card-1"></div>
+        <div class="bg-card bg-card-2"></div>
+        <div class="bg-card bg-card-3"></div>
+        <div class="bg-card bg-card-4"></div>
+        <div class="bg-card bg-card-5"></div>
+        <div class="bg-card bg-card-6"></div>
+        <div class="bg-card bg-card-7"></div>
+        
+        <div class="particle" style="width: 5px; height: 5px; left: 10%; animation-duration: 12s;"></div>
+        <div class="particle" style="width: 8px; height: 8px; left: 25%; animation-duration: 18s;"></div>
+        <div class="particle" style="width: 3px; height: 3px; left: 45%; animation-duration: 15s;"></div>
+        <div class="particle" style="width: 6px; height: 6px; left: 65%; animation-duration: 20s;"></div>
+        <div class="particle" style="width: 4px; height: 4px; left: 80%; animation-duration: 14s;"></div>
+        <div class="particle" style="width: 7px; height: 7px; left: 90%; animation-duration: 22s;"></div>
+        
+        <div class="leaf" style="left: 5%; animation-duration: 20s; animation-delay: 0s;">🍃</div>
+        <div class="leaf" style="left: 15%; animation-duration: 25s; animation-delay: -5s;">🌿</div>
+        <div class="leaf" style="left: 35%; animation-duration: 18s; animation-delay: -2s;">🍂</div>
+        <div class="leaf" style="left: 55%; animation-duration: 22s; animation-delay: -8s;">🌱</div>
+        <div class="leaf" style="left: 75%; animation-duration: 28s; animation-delay: -3s;">🍃</div>
+        <div class="leaf" style="left: 85%; animation-duration: 24s; animation-delay: -6s;">🌿</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>🏋️‍♂️ Start Your Workout 🌿</h1>
+
+        <div class="start-btn-container">
+            <button id="startBtn" onclick="startWorkout()">▶ Start Workout</button>
+        </div>
+
+        <div id="progressContainer" style="display: none;">
+            <div class="progress-label">Progress: <span id="progressText">0%</span></div>
+            <div class="progress-bar-bg">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+
+        <div id="workoutArea" style="display: none;">
+            <div id="sidebar">
+                <h3>📋 Exercises</h3>
+                <ul id="exerciseList"></ul>
+            </div>
+
+            <div class="timer-main">
+                <div id="countdownDisplay" style="display: none;">5</div>
+                <div id="timerDisplay" style="display: none;">
+                    <div id="currentAction"></div>
+                    <div id="timer"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="workoutContent"></div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const workoutNum = parseInt(urlParams.get('workout'));
+
+        let exercises = [];
+        let totalSets = 0;
+        let currentExerciseIndex = 0;
+        let currentSet = 0;
+        let phase = 'exercise';
+        let timeLeft = 30;
+        let timerInterval;
+        let completedSets = 0;
+
+        let restTime = 30;
+        let setsPerExercise = 3;
+        let exerciseTime = 30;
+        let isManualMode = false; // For workouts that require manual finish (like Strength)
+
+        // WORKOUT CONFIGURATIONS FOR ALL 6 WORKOUTS
+        if (workoutNum == 1) {
+            exercises = ['Jumping Jacks', 'High Knees', 'Mountain Climbers'];
+            totalSets = exercises.length * 3;
+            restTime = 30;
+            setsPerExercise = 3;
+            exerciseTime = 30;
+            isManualMode = false;
+        } else if (workoutNum == 2) {
+            exercises = ['Push-ups', 'Squats', 'Plank'];
+            totalSets = exercises.length * 3;
+            restTime = 60;
+            setsPerExercise = 3;
+            exerciseTime = 0;
+            isManualMode = true;
+        } else if (workoutNum == 3) {
+            exercises = ['Jogging in Place', 'Burpees', 'Shadow Boxing'];
+            totalSets = exercises.length * 1;
+            restTime = 60;
+            setsPerExercise = 1;
+            exerciseTime = 120;
+            isManualMode = false;
+        } else if (workoutNum == 4) {
+            exercises = ['Forward Fold', 'Cat-Cow Stretch', 'Downward Dog', 'Seated Twist', 'Butterfly Stretch'];
+            totalSets = exercises.length * 1;
+            restTime = 20;
+            setsPerExercise = 1;
+            exerciseTime = 45;
+            isManualMode = false;
+        } else if (workoutNum == 5) {
+            exercises = ['Burpees', 'Mountain Climbers', 'Squat Jumps', 'High Knees', 'Jumping Lunges'];
+            totalSets = exercises.length * 2;
+            restTime = 20;
+            setsPerExercise = 2;
+            exerciseTime = 40;
+            isManualMode = false;
+        } else if (workoutNum == 6) {
+            exercises = ['Mountain Pose', 'Forward Fold', 'Downward Dog', 'Warrior I', 'Warrior II', 'Savasana'];
+            totalSets = exercises.length * 1;
+            restTime = 15;
+            setsPerExercise = 1;
+            exerciseTime = 60;
+            isManualMode = false;
+        }
+
+        function startWorkout() {
+            if (!workoutNum || workoutNum < 1 || workoutNum > 6) {
+                alert('Please select a valid workout');
+                return;
+            }
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('progressContainer').style.display = 'block';
+            document.getElementById('workoutArea').style.display = 'flex';
+            document.getElementById('countdownDisplay').style.display = 'block';
+            document.getElementById('workoutContent').style.display = 'none';
+            initializeExerciseList();
+            exerciseStatuses[0] = 'current';
+            updateExerciseList();
+            startCountdown();
+        }
+
+        function startCountdown() {
+            let count = 5;
+            document.getElementById('countdownDisplay').textContent = count;
+            let countdownInterval = setInterval(() => {
+                count--;
+                document.getElementById('countdownDisplay').textContent = count;
+                if (count <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('countdownDisplay').style.display = 'none';
+                    document.getElementById('timerDisplay').style.display = 'block';
+                    startTimer();
+                }
+            }, 1000);
+        }
+
+        function startTimer() {
+            updateDisplay();
+            
+            if (!isManualMode && phase === 'exercise') {
+                timeLeft = exerciseTime;
+                document.getElementById('timer').textContent = timeLeft;
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    document.getElementById('timer').textContent = timeLeft;
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        nextPhase();
+                    }
+                }, 1000);
+            } else if (phase === 'rest') {
+                timeLeft = restTime;
+                document.getElementById('timer').textContent = timeLeft;
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    document.getElementById('timer').textContent = timeLeft;
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        nextPhase();
+                    }
+                }, 1000);
+            }
+        }
+
+        function nextPhase() {
+            if (phase === 'exercise') {
+                phase = 'rest';
+                startTimer();
+            } else {
+                completedSets++;
+                updateProgress();
+                currentSet++;
+                if (currentSet >= setsPerExercise) {
+                    currentSet = 0;
+                    exerciseStatuses[currentExerciseIndex] = 'completed';
+                    currentExerciseIndex++;
+                    if (currentExerciseIndex >= exercises.length) {
+                        document.getElementById('currentAction').textContent = '🎉 Workout Complete! 🎉';
+                        document.getElementById('timer').innerHTML = 'Great job! 💪';
+                        document.getElementById('timer').style.color = '#4caf50';
+                        clearInterval(timerInterval);
+                        return;
+                    }
+                    exerciseStatuses[currentExerciseIndex] = 'current';
+                    updateExerciseList();
+                }
+                phase = 'exercise';
+                startTimer();
+            }
+        }
+
+        function updateDisplay() {
+            if (phase === 'exercise') {
+                document.getElementById('currentAction').textContent = `💪 ${exercises[currentExerciseIndex]} (Set ${currentSet + 1}/${setsPerExercise})`;
+                if (isManualMode) {
+                    document.getElementById('timer').innerHTML = '<button class="finish-set-btn" onclick="finishSet()">✓ Finish Set</button>';
+                } else {
+                    document.getElementById('timer').textContent = timeLeft;
+                }
+            } else {
+                document.getElementById('currentAction').textContent = '☕ Rest Time';
+                document.getElementById('timer').textContent = timeLeft;
+            }
+        }
+
+        function updateProgress() {
+            let progressPercent = (completedSets / totalSets) * 100;
+            document.getElementById('progressText').textContent = Math.round(progressPercent) + '%';
+            document.getElementById('progressBar').style.width = progressPercent + '%';
+        }
+
+        function finishSet() {
+            if (phase === 'exercise') {
+                clearInterval(timerInterval);
+                nextPhase();
+            }
+        }
+
+        let exerciseStatuses = [];
+
+        function initializeExerciseList() {
+            exerciseStatuses = exercises.map(() => 'upcoming');
+            updateExerciseList();
+        }
+
+        function updateExerciseList() {
+            let list = document.getElementById('exerciseList');
+            list.innerHTML = '';
+            exercises.forEach((ex, index) => {
+                let li = document.createElement('li');
+                li.textContent = ex;
+                li.className = exerciseStatuses[index];
+                list.appendChild(li);
+            });
+        }
+
+        // WORKOUT CONTENT DISPLAY
+        if (workoutNum) {
+            let content = '';
+            if (workoutNum == 1) {
+                content = `
+                    <h2>🏃‍♂️ Workout 1: Stamina</h2>
+                    <h3>To gain stamina you need to perform aerobic exercises that increase your heart rate and improve your cardiovascular endurance.</h3>
+                    <p>This is a simple stamina workout.</p>
+                    <p>It consists of 3 exercises:</p>
+                    <ol>
+                        <li><strong>Jumping Jacks</strong> - 3 sets of 30 seconds</li>
+                        <li><strong>High Knees</strong> - 3 sets of 30 seconds</li>
+                        <li><strong>Mountain Climbers</strong> - 3 sets of 30 seconds</li>
+                    </ol>
+                    <p>⏱️ Rest for 30 seconds between sets.</p>
+                    <p>⚠️ Remember to warm up before starting and cool down after finishing the workout!</p>
+                `;
+            } else if (workoutNum == 2) {
+                content = `
+                    <h2>💪 Workout 2: Strength</h2>
+                    <h3>To gain strength you need to perform resistance exercises that target specific muscle groups.</h3>
+                    <p>This is a simple strength workout.</p>
+                    <p>It consists of 3 exercises:</p>
+                    <ol>
+                        <li><strong>Push-ups</strong> - 3 sets of 10-15 reps</li>
+                        <li><strong>Squats</strong> - 3 sets of 15-20 reps</li>
+                        <li><strong>Plank</strong> - Hold for 30-60 seconds, repeat 3 times</li>
+                    </ol>
+                    <p>⏱️ Rest for 60 seconds between sets.</p>
+                    <p>⚠️ Remember to warm up before starting and cool down after finishing the workout!</p>
+                `;
+            } else if (workoutNum == 3) {
+                content = `
+                    <h2>⚡ Workout 3: Endurance</h2>
+                    <h3>To gain endurance you need to perform cardiovascular exercises that improve your heart and lung function.</h3>
+                    <p>This is a simple endurance workout.</p>
+                    <p>It consists of 3 exercises:</p>
+                    <ol>
+                        <li><strong>Jogging in Place</strong> - 20-30 minutes at a moderate pace</li>
+                        <li><strong>Burpees</strong> - 3 sets of 10-15 reps</li>
+                        <li><strong>Shadow Boxing</strong> - 3 sets of 30-60 seconds</li>
+                    </ol>
+                    <p>⏱️ Rest for 60 seconds between sets.</p>
+                    <p>⚠️ Remember to warm up before starting and cool down after finishing the workout!</p>
+                `;
+            } else if (workoutNum == 4) {
+                content = `
+                    <h2>🧘 Workout 4: Flexibility</h2>
+                    <h3>Improve your range of motion and reduce injury risk with these stretching exercises.</h3>
+                    <p>This is a flexibility workout focused on stretching major muscle groups.</p>
+                    <p>It consists of 5 stretching exercises:</p>
+                    <ol>
+                        <li><strong>Forward Fold</strong> - Hold for 45 seconds</li>
+                        <li><strong>Cat-Cow Stretch</strong> - 10-15 repetitions</li>
+                        <li><strong>Downward Dog</strong> - Hold for 45 seconds</li>
+                        <li><strong>Seated Twist</strong> - 30 seconds each side</li>
+                        <li><strong>Butterfly Stretch</strong> - Hold for 45 seconds</li>
+                    </ol>
+                    <p>⏱️ Rest for 20 seconds between stretches.</p>
+                    <p>⚠️ Never push beyond your comfort zone. Breathe deeply and relax into each stretch.</p>
+                `;
+            } else if (workoutNum == 5) {
+                content = `
+                    <h2>🔥 Workout 5: HIIT</h2>
+                    <h3>High-Intensity Interval Training for maximum calorie burn and cardiovascular conditioning.</h3>
+                    <p>This is a 20-minute HIIT workout.</p>
+                    <p>It consists of 5 exercises performed in intervals:</p>
+                    <ol>
+                        <li><strong>Burpees</strong> - 40 seconds work / 20 seconds rest</li>
+                        <li><strong>Mountain Climbers</strong> - 40 seconds work / 20 seconds rest</li>
+                        <li><strong>Squat Jumps</strong> - 40 seconds work / 20 seconds rest</li>
+                        <li><strong>High Knees</strong> - 40 seconds work / 20 seconds rest</li>
+                        <li><strong>Jumping Lunges</strong> - 40 seconds work / 20 seconds rest</li>
+                    </ol>
+                    <p>Repeat the circuit 2 times for a complete 20-minute workout.</p>
+                    <p>⚠️ HIIT is intense! Listen to your body, take breaks when needed, and stay hydrated!</p>
+                `;
+            } else if (workoutNum == 6) {
+                content = `
+                    <h2>🧘‍♀️ Workout 6: Yoga</h2>
+                    <h3>Find balance, peace, and strength through mindful movement and breathwork.</h3>
+                    <p>This is a 15-minute yoga flow.</p>
+                    <p>It consists of 6 poses held for 5 breaths each:</p>
+                    <ol>
+                        <li><strong>Mountain Pose (Tadasana)</strong> - Ground and center yourself</li>
+                        <li><strong>Forward Fold (Uttanasana)</strong> - Release tension in the back</li>
+                        <li><strong>Downward Dog (Adho Mukha Svanasana)</strong> - Full body stretch</li>
+                        <li><strong>Warrior I (Virabhadrasana I)</strong> - Build strength and stability</li>
+                        <li><strong>Warrior II (Virabhadrasana II)</strong> - Open hips and chest</li>
+                        <li><strong>Savasana (Corpse Pose)</strong> - Final relaxation</li>
+                    </ol>
+                    <p>Flow through the sequence once, holding each pose for 5 deep breaths.</p>
+                    <p>⚠️ Listen to your body, breathe deeply, and modify poses as needed. Never force a stretch!</p>
+                `;
+            }
+            document.getElementById('workoutContent').innerHTML = content;
+        } else {
+            document.getElementById('workoutContent').innerHTML = '<p>❌ No workout selected. Please go back and select a workout.</p>';
+        }
+    </script>
+</body>
+</html>
